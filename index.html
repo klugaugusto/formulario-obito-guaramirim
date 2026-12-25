@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulário de Óbito | Paróquia Luterana de Guaramirim</title>
+<style>
+:root{color-scheme:light;--ink:#20332e;--muted:#53665f;--line:#d8e2dc;--green:#17603e;--bg:#f2f6f3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:780px;margin:auto;padding:24px 16px 32px}header{padding:30px 26px;background:#254d40;color:white;border-radius:20px 20px 0 0}header small{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#dcebe3}h1{font-size:clamp(27px,5vw,36px);line-height:1.2;margin:10px 0}header p{margin:0;color:#e2eee8}form{background:white;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px;padding:24px;box-shadow:0 8px 30px #20332e0a}fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}fieldset+fieldset{border-top:1px solid var(--line);padding-top:20px}legend{font-size:19px;font-weight:700;padding:0;margin-bottom:14px;width:100%}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.full{grid-column:1/-1}label{display:block;font-size:14px;font-weight:600;margin:0 0 5px}input,textarea{width:100%;min-width:0;min-height:48px;border:1px solid #bccbc3;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:white}textarea{resize:vertical;min-height:96px}input:focus,textarea:focus{outline:3px solid #b3d8c5;outline-offset:1px;border-color:var(--green)}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}.notice{padding:14px;background:#f3f7f4;border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--muted);margin-bottom:16px}button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--green);color:white;font:700 16px system-ui;cursor:pointer;padding:14px}button:hover{background:#124c31}button:focus-visible{outline:3px solid #81b99a;outline-offset:3px}#status{font-size:14px;color:#9b3025;margin:10px 0 0}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}@media(max-width:560px){main{padding:10px}header{padding:23px 18px}form{padding:20px 16px}.grid{grid-template-columns:1fr;gap:13px}.full{grid-column:auto}}
+</style>
+</head>
+<body><main><header><small>Paróquia Luterana de Guaramirim</small><h1>Formulário de Óbito</h1><p>Receba nossa solidariedade neste momento de despedida. Preencha as informações abaixo para encaminhá-las à Paróquia.</p></header>
+<form id="obito"><p class="hint">Os campos marcados com * são obrigatórios.</p>
+<fieldset><legend>1. Dados da pessoa falecida</legend><div class="grid">
+<div class="full"><label for="nome">Nome completo *</label><input id="nome" name="Nome completo" required></div>
+<div><label for="nascimento">Data de nascimento</label><input id="nascimento" name="Data de nascimento" type="date"></div>
+<div><label for="falecimento">Data de falecimento *</label><input id="falecimento" name="Data de falecimento" type="date" required></div>
+<div class="full"><label for="comunidade">Comunidade</label><input id="comunidade" name="Comunidade"></div>
+</div></fieldset>
+<fieldset><legend>2. Informações da despedida</legend><div class="grid">
+<div class="full"><label for="velorio">Local do velório</label><input id="velorio" name="Local do velório"></div>
+<div><label for="data">Data da cerimônia</label><input id="data" name="Data da cerimônia" type="date"></div>
+<div><label for="hora">Horário da cerimônia</label><input id="hora" name="Horário da cerimônia" type="time"></div>
+<div class="full"><label for="sepultamento">Local do sepultamento</label><input id="sepultamento" name="Local do sepultamento"></div>
+</div></fieldset>
+<fieldset><legend>3. Contato da família</legend><div class="grid">
+<div class="full"><label for="responsavel">Nome da pessoa responsável *</label><input id="responsavel" name="Pessoa responsável" autocomplete="name" required></div>
+<div><label for="telefone">Telefone / WhatsApp *</label><input id="telefone" name="Telefone" type="tel" autocomplete="tel" required></div>
+<div><label for="parentesco">Grau de parentesco</label><input id="parentesco" name="Grau de parentesco"></div>
+<div class="full"><label for="obs">Observações</label><textarea id="obs" name="Observações" placeholder="Informações adicionais, se necessário"></textarea></div>
+</div></fieldset>
+<div class="notice">Ao continuar, o WhatsApp será aberto com os dados preenchidos. Confira a mensagem e confirme o envio diretamente no aplicativo. Este formulário não armazena os dados.</div>
+<button type="submit"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-4.5A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 7.5c-.8 3.5 2.8 7.3 6.5 8l1.5-2-2.7-1.4-1 1c-1.4-.7-2.4-1.7-3-3l1-1-1.3-2.7Z"/></svg>Enviar pelo WhatsApp</button><p id="status" role="alert"></p>
+</form><footer>Paróquia Luterana de Guaramirim</footer></main>
+<script>
+const WHATSAPP = '5547988187820';
+const form = document.getElementById('obito');
+form.addEventListener('submit', function(event){
+ event.preventDefault();
+ const status = document.getElementById('status');
+ if(!/^55\d{10,11}$/.test(WHATSAPP)){status.textContent='O número oficial de WhatsApp da Paróquia ainda precisa ser configurado.';return;}
+ status.textContent='';
+ const sections = ['DADOS DA PESSOA FALECIDA','INFORMAÇÕES DA DESPEDIDA','CONTATO DA FAMÍLIA'];
+ const lines=['*COMUNICAÇÃO DE ÓBITO*','Paróquia Luterana de Guaramirim'];
+ form.querySelectorAll('fieldset').forEach((section,index)=>{
+ lines.push('', '*'+sections[index]+'*');
+ section.querySelectorAll('input,textarea').forEach(field=>{
+ let value=field.value.trim();
+ if(field.type==='date'&&value)value=value.split('-').reverse().join('/');
+ if(value)lines.push(field.name+': '+value);
+ });
+ });
+ const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(lines.join('\n'));
+ window.open(url,'_blank','noopener,noreferrer');
+});
+</script></body></html>
