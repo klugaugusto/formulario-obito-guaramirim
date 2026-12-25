@@ -6,6 +6,7 @@
 <title>Formulário de Óbito | Paróquia Luterana de Guaramirim</title>
 <style>
 :root{color-scheme:light;--ink:#20332e;--muted:#53665f;--line:#d8e2dc;--green:#17603e;--bg:#f2f6f3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:780px;margin:auto;padding:24px 16px 32px}header{padding:30px 26px;background:#254d40;color:white;border-radius:20px 20px 0 0}header small{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#dcebe3}h1{font-size:clamp(27px,5vw,36px);line-height:1.2;margin:10px 0}header p{margin:0;color:#e2eee8}form{background:white;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px;padding:24px;box-shadow:0 8px 30px #20332e0a}fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}fieldset+fieldset{border-top:1px solid var(--line);padding-top:20px}legend{font-size:19px;font-weight:700;padding:0;margin-bottom:14px;width:100%}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.full{grid-column:1/-1}label{display:block;font-size:14px;font-weight:600;margin:0 0 5px}input,textarea{width:100%;min-width:0;min-height:48px;border:1px solid #bccbc3;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:white}textarea{resize:vertical;min-height:96px}input:focus,textarea:focus{outline:3px solid #b3d8c5;outline-offset:1px;border-color:var(--green)}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}.notice{padding:14px;background:#f3f7f4;border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--muted);margin-bottom:16px}button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--green);color:white;font:700 16px system-ui;cursor:pointer;padding:14px}button:hover{background:#124c31}button:focus-visible{outline:3px solid #81b99a;outline-offset:3px}#status{font-size:14px;color:#9b3025;margin:10px 0 0}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}@media(max-width:560px){main{padding:10px}header{padding:23px 18px}form{padding:20px 16px}.grid{grid-template-columns:1fr;gap:13px}.full{grid-column:auto}}
+input[readonly]{background:#f0f6f2;color:var(--green);font-weight:700;border-color:#c4d8cb}.field-help{font-size:12px;color:var(--muted);margin:6px 0 0}.age-box{background:#f5f9f6;border:1px solid #d8e2dc;border-radius:12px;padding:14px}.age-box input{background:#fff}
 </style>
 </head>
 <body><main><header><small>Paróquia Luterana de Guaramirim</small><h1>Formulário de Óbito</h1><p>Receba nossa solidariedade neste momento de despedida. Preencha as informações abaixo para encaminhá-las à Paróquia.</p></header>
@@ -14,13 +15,21 @@
 <div class="full"><label for="nome">Nome completo *</label><input id="nome" name="Nome completo" required></div>
 <div><label for="nascimento">Data de nascimento</label><input id="nascimento" name="Data de nascimento" type="date"></div>
 <div><label for="falecimento">Data de falecimento *</label><input id="falecimento" name="Data de falecimento" type="date" required></div>
+<div class="full age-box"><label for="idade">Alcançou a idade de</label><input id="idade" name="Alcançou a idade de" readonly placeholder="Anos, meses e dias" aria-describedby="idade-ajuda" aria-live="polite"><p class="field-help" id="idade-ajuda">Calculada automaticamente a partir das datas de nascimento e falecimento.</p></div>
+<div><label for="local-falecimento">Local de falecimento</label><input id="local-falecimento" name="Local de falecimento"></div>
+<div><label for="causa">Causa da morte</label><input id="causa" name="Causa da morte"></div>
+<div class="full"><label for="enlutados">Deixa enlutados</label><textarea id="enlutados" name="Deixa enlutados"></textarea></div>
 <div class="full"><label for="comunidade">Comunidade</label><input id="comunidade" name="Comunidade"></div>
 </div></fieldset>
 <fieldset><legend>2. Informações da despedida</legend><div class="grid">
 <div class="full"><label for="velorio">Local do velório</label><input id="velorio" name="Local do velório"></div>
 <div><label for="data">Data da cerimônia</label><input id="data" name="Data da cerimônia" type="date"></div>
 <div><label for="hora">Horário da cerimônia</label><input id="hora" name="Horário da cerimônia" type="time"></div>
-<div class="full"><label for="sepultamento">Local do sepultamento</label><input id="sepultamento" name="Local do sepultamento"></div>
+<div><label for="data-enterro">Data do enterro</label><input id="data-enterro" name="Data do enterro" type="date"></div>
+<div><label for="hora-enterro">Horário do enterro</label><input id="hora-enterro" name="Horário do enterro" type="time"></div>
+<div class="full"><label for="sepultamento">Cemitério / local do sepultamento</label><input id="sepultamento" name="Cemitério / local do sepultamento"></div>
+<div class="full"><label for="memorial">Oração memorial</label><textarea id="memorial" name="Oração memorial"></textarea></div>
+<div class="full"><label for="agradecimentos">Agradecimentos</label><textarea id="agradecimentos" name="Agradecimentos"></textarea></div>
 </div></fieldset>
 <fieldset><legend>3. Contato da família</legend><div class="grid">
 <div class="full"><label for="responsavel">Nome da pessoa responsável *</label><input id="responsavel" name="Pessoa responsável" autocomplete="name" required></div>
@@ -34,8 +43,41 @@
 <script>
 const WHATSAPP = '5547988187820';
 const form = document.getElementById('obito');
+function calcularIdade(inicio,fim){
+ const parse=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);const dt=new Date(0);dt.setUTCFullYear(y,m-1,d);dt.setUTCHours(0,0,0,0);return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d?dt:null};
+ const a=parse(inicio),b=parse(fim);
+ if(!a||!b||b<a)return null;
+ const addMonths=n=>{const t=new Date(a.getTime());t.setUTCDate(1);t.setUTCMonth(t.getUTCMonth()+n);const last=new Date(t.getTime());last.setUTCMonth(last.getUTCMonth()+1,0);t.setUTCDate(Math.min(a.getUTCDate(),last.getUTCDate()));return t};
+ let total=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth();
+ if(addMonths(total)>b)total--;
+ const dias=Math.round((b-addMonths(total))/86400000);
+ return [Math.floor(total/12),total%12,dias];
+}
+const nascimento=document.getElementById('nascimento');
+const falecimento=document.getElementById('falecimento');
+const idade=document.getElementById('idade');
+const dataEnterro=document.getElementById('data-enterro');
+function atualizarIdade(){
+ falecimento.setCustomValidity('');
+ nascimento.max=falecimento.value||'9999-12-31';
+ falecimento.min=nascimento.value||'0001-01-01';
+ dataEnterro.min=falecimento.value||'0001-01-01';
+ const resultado=calcularIdade(nascimento.value,falecimento.value);
+ if(!resultado){
+  idade.value='';
+  if(nascimento.value&&falecimento.value&&falecimento.value<nascimento.value)falecimento.setCustomValidity('A data de falecimento não pode ser anterior à data de nascimento.');
+  return;
+ }
+ const [a,m,d]=resultado;
+ idade.value=a+' '+(a===1?'ano':'anos')+', '+m+' '+(m===1?'mês':'meses')+' e '+d+' '+(d===1?'dia':'dias');
+}
+[nascimento,falecimento].forEach(campo=>{campo.addEventListener('input',atualizarIdade);campo.addEventListener('change',atualizarIdade)});
+window.addEventListener('pageshow',atualizarIdade);
+atualizarIdade();
 form.addEventListener('submit', function(event){
  event.preventDefault();
+ atualizarIdade();
+ if(!form.reportValidity())return;
  const status = document.getElementById('status');
  if(!/^55\d{10,11}$/.test(WHATSAPP)){status.textContent='O número oficial de WhatsApp da Paróquia ainda precisa ser configurado.';return;}
  status.textContent='';
